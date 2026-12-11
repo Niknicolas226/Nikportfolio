@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==========================================================================
+     Blue & Black Theme Tokens (RGB triplets for Tailwind opacity modifiers)
+     ========================================================================== */
+  :root {
+    --bg-primary: 245 248 255; /* #F5F8FF - crisp ice-white */
+    --bg-surface: 255 255 255; /* #FFFFFF - card surface */
+    --bg-secondary: 230 238 252; /* #E6EEFC - pale sky tint */
+    --text-primary: 10 15 28; /* #0A0F1C - deep ink black-blue */
+    --text-muted: 71 85 105; /* #475569 - WCAG AA slate */
+    --color-primary: 29 78 216; /* #1D4ED8 - royal blue */
+    --color-accent: 2 132 199; /* #0284C7 - ocean blue */
+    --border-color: 209 220 240; /* #D1DCF0 - cool hairline */
+    --shadow-color: 10 15 28;
+
+    /* DataRain tokens (blue & black — tuned for 60fps compositing) */
+    --dr-bg-0: #020308;
+    --dr-bg-1: #05070d;
+    --dr-bg-2: #0a1020;
+    --dr-calm: #1d4ed8;
+    --dr-mid: #38bdf8;
+    --dr-hot: #93c5fd;
+    --dr-core: #eafcff;
+    --dr-vignette: 0.62;
+    --dr-grain: 0.04;
+    --dr-bloom-blur: 6px;
+    --dr-bloom-opacity: 0.55;
+  }
+
+  html.dark {
+    --bg-primary: 3 6 14; /* #03060E - obsidian black-blue */
+    --bg-surface: 10 16 32; /* #0A1020 - deep navy surface */
+    --bg-secondary: 15 24 46; /* #0F182E - elevated slate-navy */
+    --text-primary: 240 246 255; /* #F0F6FF - crisp ice-white */
+    --text-muted: 148 168 198; /* #94A8C6 - WCAG AA cool steel */
+    --color-primary: 56 189 248; /* #38BDF8 - electric sky blue */
+    --color-accent: 96 165 250; /* #60A5FA - bright cobalt blue */
+    --border-color: 26 39 68; /* #1A2744 - navy hairline */
+    --shadow-color: 0 0 0;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-primary));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Blue & Black overrides for Elias editorial hero */
+[data-slot='elias'],
+.ea-hero {
+  --color-ea-page: #f5f8ff;
+  --color-ea-accent: #1d4ed8;
+  --color-ea-ink: #0a0f1c;
+  --color-ea-muted: #475569;
+  --color-ea-paper: #e6eefc;
+}
+
+html.dark [data-slot='elias'],
+html.dark .ea-hero {
+  --color-ea-page: transparent;
+  --color-ea-ink: #f0f6ff;
+  --color-ea-muted: #94a8c6;
+  --color-ea-paper: #0a1020;
+  --color-ea-accent: #38bdf8;
+}
+
+html.dark .ea-letter-sheet {
+  background: #0a1020;
+  border: 1px solid #1a2744;
+}
+
+html.dark .ea-cta {
+  border-color: rgb(148 168 198 / 0.45);
+}
+
+/* Frame & center the portrait cleanly in Elias hero */
+.ea-portrait {
+  border-radius: 16px 16px 0 0;
+  object-fit: cover;
+  object-position: center center;
+  border: 1px solid rgb(56 189 248 / 0.28);
+  border-bottom: 0;
+  box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .ea-portrait {
+    left: calc(275 * var(--ea-u)) !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: calc(300 * var(--ea-u)) !important;
+    height: calc(330 * var(--ea-u)) !important;
+    max-width: none !important;
+  }
+
+  .ea-pad-inner {
+    padding-left: calc(90 * var(--ea-u)) !important;
+  }
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 5/4) {
+  .ea-figure::after {
+    display: none !important;
+  }
+
+  .ea-portrait {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    display: block;
+    margin: 24px auto 0;
+    width: min(100%, 360px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    border: 1px solid rgb(56 189 248 / 0.28);
+  }
+}
+
+/* DataRain canvas & atmospheric layers */
+.dr-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, var(--dr-bg-2) 0%, var(--dr-bg-1) 50%, var(--dr-bg-0) 100%);
+  animation: dr-fade-in 0.8s ease-out both;
+}
+
+.dr-root--contained {
+  position: absolute;
+}
+
+.dr-main,
+.dr-bloom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.dr-bloom {
+  filter: blur(var(--dr-bloom-blur));
+  opacity: var(--dr-bloom-opacity);
+}
+
+.dr-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 45%, rgba(2, 3, 8, var(--dr-vignette)) 100%);
+}
+
+.dr-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--dr-grain);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+@keyframes dr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll-reveal utility classes used by SectionReveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect user motion preferences across the entire site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}

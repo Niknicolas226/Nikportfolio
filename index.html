@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- EDIT: Update page title and SEO description -->
+    <title>Aditya Tamta — Backend, Python &amp; AI/ML Developer</title>
+    <meta
+      name="description"
+      content="MCA (AI & Data Science) student with hands-on experience building backend systems, RESTful APIs, and AI/ML applications in Python."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aditya Tamta — Backend, Python &amp; AI/ML Developer" />
+    <meta
+      property="og:description"
+      content="MCA (AI & Data Science) student building backend systems, RESTful APIs, and AI/ML applications in Python."
+    />
+    <!-- EDIT: Replace with your deployed URL and social preview image URL -->
+    <meta property="og:url" content="https://[yourdomain.com]" />
+    <meta property="og:image" content="https://[yourdomain.com/og-image.png]" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aditya Tamta — Backend, Python &amp; AI/ML Developer" />
+    <meta
+      name="twitter:description"
+      content="MCA (AI & Data Science) student building backend systems, RESTful APIs, and AI/ML applications in Python."
+    />
+
+    <!-- Inline SVG Favicon (Blue & Black) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303060E'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%2338BDF8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23F0F6FF'%3EAT%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Space Grotesk, Inter (up to 900), Figtree & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Default to Blue & Black dark theme unless user explicitly chose light -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored !== 'light') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- JSON-LD Structured Data (EDIT: Replace placeholders with your details) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aditya Tamta",
+        "jobTitle": "MCA (AI & Data Science) Student | Backend & Python Developer",
+        "description": "MCA (AI & Data Science) student with hands-on experience building backend systems, RESTful APIs, and AI/ML applications in Python.",
+        "url": "https://[yourdomain.com]",
+        "email": "mailto:[you@example.com]",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dehradun",
+          "addressCountry": "India"
+        },
+        "sameAs": [
+          "https://github.com/Niknicolas226",
+          "https://linkedin.com/in/[yourusername]",
+          "https://x.com/[yourusername]"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-primary/20 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

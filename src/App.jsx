@@ -18,6 +18,8 @@ const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 
 export default function App() {
   const { path, navigate } = useRouter();
+  const particleCount =
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 900 : 1600;
 
   const renderPage = () => {
     if (path === '/' || path === '') {
@@ -55,12 +57,12 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-canvas/90 text-ink dark:bg-canvas/60">
+    <div className="relative min-h-screen overflow-x-clip bg-canvas/90 text-ink dark:bg-canvas/60">
       {/* Fluid blue-and-black DataRain background (tuned particle count for smooth 60fps) */}
       <div className="opacity-15 transition-opacity duration-500 dark:opacity-100">
         <DataRain
           fullscreen
-          count={1600}
+          count={particleCount}
           palette={{
             calm: '#1d4ed8',
             mid: '#38bdf8',

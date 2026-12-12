@@ -33,7 +33,7 @@ export default function ExperienceTimeline() {
           </div>
         </SectionReveal>
 
-        <ol className="relative mt-12 space-y-8 border-l-2 border-line pl-6 sm:pl-8">
+        <ol className="relative ml-3 mt-12 space-y-8 border-l-2 border-line pl-6 sm:ml-4 sm:pl-8">
           {experiences.map((item, idx) => (
             <li key={item.id} className="relative">
               <SectionReveal delay={idx * 75}>

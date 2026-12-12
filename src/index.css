@@ -47,6 +47,13 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   h1,
@@ -127,12 +134,57 @@ html.dark .ea-cta {
     left: auto !important;
     top: auto !important;
     display: block;
-    margin: 24px auto 0;
-    width: min(100%, 360px) !important;
+    margin: 20px auto 0;
+    width: min(100%, 320px) !important;
     height: auto !important;
     aspect-ratio: 1 / 1;
     border-radius: 16px;
     border: 1px solid rgb(56 189 248 / 0.28);
+  }
+}
+
+@media (max-width: 639px) {
+  .ea-canvas {
+    row-gap: 28px;
+  }
+
+  .ea-intro-description {
+    max-width: 100%;
+  }
+
+  .ea-pad-inner {
+    min-height: 270px;
+  }
+
+  .ea-letter-sheet {
+    padding: 20px 16px 16px;
+  }
+
+  .ea-letter-stamp {
+    width: 58px;
+    height: 58px;
+    font-size: 9px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .ea-letter-greeting,
+  .ea-letter-field {
+    font-size: 15px;
+  }
+
+  .ea-book-caption {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .ea-book-label,
+  .ea-book-topics {
+    white-space: normal;
+  }
+
+  .ea-socials {
+    flex-wrap: wrap;
   }
 }
 

@@ -13,7 +13,19 @@ export default function Projects() {
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
+  const [folderWidth, setFolderWidth] = useState(() =>
+    typeof window !== 'undefined' ? Math.min(310, Math.max(252, window.innerWidth - 48)) : 310
+  );
   const returnFocusRef = useRef(null);
+
+  // Keep GlassFolder width responsive down to 320px screens
+  useEffect(() => {
+    const onResize = () => {
+      setFolderWidth(Math.min(310, Math.max(252, window.innerWidth - 48)));
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Keep GlassFolder tone synced with the site's light/dark mode toggle
   useEffect(() => {
@@ -158,7 +170,7 @@ export default function Projects() {
                   tone={isDark ? 'dark' : 'light'}
                   art={artPreset}
                   seed={idx * 7 + 3}
-                  width={310}
+                  width={folderWidth}
                   action="more"
                   appearDelay={idx * 90}
                   files={folderFiles}

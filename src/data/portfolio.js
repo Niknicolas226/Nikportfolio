@@ -28,7 +28,7 @@ export const personalInfo = {
   location: 'Dehradun, India',
   // EDIT: Availability badge shown in Hero and Contact
   availability: 'Open to Backend, Python & AI/ML Roles',
-  email: '[you@example.com]',
+  email: 'adityanikt622@gmail.com',
   phone: '', // Optional: set to '' to hide
   // EDIT: Link to your hosted PDF resume (e.g. '/resume.pdf' placed in public/)
   resumeUrl: '[https://example.com/your-resume.pdf]',
@@ -53,9 +53,13 @@ export const stats = [
 
 // EDIT: Social links shown in Contact & Footer (leave url as '' to hide an item)
 export const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/Niknicolas226' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/in/[yourusername]' },
-  { name: 'Twitter / X', url: 'https://x.com/[yourusername]' },
+  { name: 'GitHub', url: 'https://github.com/Niknicolas226', handle: '@Niknicolas226' },
+  {
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/aditya-tamta-450565234/',
+    handle: 'aditya-tamta',
+  },
+  { name: 'Twitter / X', url: '' },
   { name: 'Dribbble', url: '' },
 ];
 

@@ -5,6 +5,7 @@ import LiquidNavbar, { NimbusIcons } from '@/components/ui/liquid-glass-navbar';
 import { personalInfo } from '../data/portfolio';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from './Icons';
+import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
 
 const HOME_SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
@@ -103,14 +104,12 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="group inline-flex shrink-0 items-center gap-2.5 rounded-2xl border border-line/70 bg-surface/75 px-3 py-2 font-display text-sm font-bold tracking-tight text-ink backdrop-blur-md transition-colors hover:border-primary/40 sm:text-base"
+            className="group inline-flex shrink-0 items-center gap-2.5 rounded-2xl border border-line/70 bg-surface/75 px-3 py-1.5 font-display text-sm font-bold tracking-tight text-ink backdrop-blur-md transition-colors hover:border-primary/45 sm:text-base"
           >
-            <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/15 text-xs font-bold text-primary ring-1 ring-primary/35 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:bg-primary group-hover:text-canvas">
-              {personalInfo.initials}
-            </span>
-            <span className="hidden flex-col leading-none sm:flex">
-              <span>{personalInfo.name}</span>
-              <span className="mt-0.5 text-[10px] font-medium tracking-wider text-muted">
+            <BrandLogo className="h-9 w-9 shrink-0 shadow-[0_0_20px_-6px_rgba(56,189,248,0.55)] transition-transform duration-200 group-hover:scale-105" />
+            <span className="flex flex-col leading-none">
+              <span className="truncate">{personalInfo.name}</span>
+              <span className="mt-0.5 hidden text-[10px] font-medium tracking-wider text-muted sm:block">
                 AI &amp; Backend
               </span>
             </span>
@@ -191,6 +190,16 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
                   );
                 })}
               </ul>
+              <div className="mt-2.5 border-t border-line pt-2.5 sm:hidden">
+                <a
+                  href="/#contact"
+                  onClick={(e) => handleLinkClick(e, '/#contact')}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-canvas"
+                >
+                  <span>Hire Me</span>
+                  <ArrowUpRightIcon className="h-4 w-4" />
+                </a>
+              </div>
             </m.div>
           )}
         </AnimatePresence>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { personalInfo, socialLinks } from '../data/portfolio';
-import { ArrowUpRightIcon, CheckIcon, MailIcon, MapPinIcon } from './Icons';
+import { personalInfo } from '../data/portfolio';
+import { CheckIcon, MailIcon, MapPinIcon } from './Icons';
 import SectionReveal from './SectionReveal';
+import SocialLinksCard from './SocialLinksCard';
 
 const INITIAL_FORM = { name: '', email: '', message: '' };
 
@@ -106,28 +107,9 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Social Links */}
+              {/* Social Links Card */}
               <div className="mt-8">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Elsewhere
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-2.5">
-                  {socialLinks
-                    .filter((s) => Boolean(s.url))
-                    .map((social) => (
-                      <li key={social.name}>
-                        <a
-                          href={social.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-primary/50 hover:text-primary"
-                        >
-                          <span>{social.name}</span>
-                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                        </a>
-                      </li>
-                    ))}
-                </ul>
+                <SocialLinksCard />
               </div>
             </div>
 
@@ -153,7 +135,7 @@ export default function Contact() {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder="Jane Doe"
-                      className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-primary"
+                      className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-primary sm:text-sm"
                     />
                     {errors.name && (
                       <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-accent">
@@ -176,7 +158,7 @@ export default function Contact() {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder="jane@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-primary"
+                      className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-primary sm:text-sm"
                     />
                     {errors.email && (
                       <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-accent">
@@ -199,7 +181,7 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     placeholder="Tell me a little about your project, timeline, or role..."
-                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-primary"
+                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-primary sm:text-sm"
                   />
                   {errors.message && (
                     <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-accent">

@@ -269,6 +269,7 @@ export const experiences = [
   {
     id: 'cert-gfg',
     type: 'Certification',
+    certLogo: 'gfg',
     role: 'DSA to Development: A Complete Guide Program',
     organization: 'GeeksforGeeks',
     location: 'Online',
@@ -277,6 +278,48 @@ export const experiences = [
       'Completed a 3-month training program (03 May 2025 – 02 August 2025) covering Data Structures, Algorithms, and applied development practices.',
       'Certificate signed by Sandeep Jain, Founder & CEO, GeeksforGeeks.',
       // EDIT: Replace with your GeeksforGeeks verification URL when ready
+      'Certificate verification available upon request.',
+    ],
+  },
+  {
+    id: 'cert-microsoft-saas',
+    type: 'Certification',
+    certLogo: 'microsoft',
+    role: 'Foundations of SaaS',
+    organization: 'Microsoft',
+    location: 'Online',
+    dates: 'Certified',
+    bullets: [
+      'Covered core Software-as-a-Service architecture, multi-tenancy concepts, cloud delivery models, and scalability fundamentals.',
+      // EDIT: Add your Microsoft Learn credential link or completion date if available
+      'Certificate verification available upon request.',
+    ],
+  },
+  {
+    id: 'cert-google-analytics',
+    type: 'Certification',
+    certLogo: 'google',
+    role: 'Google Analytics Certification',
+    organization: 'Google',
+    location: 'Online',
+    dates: 'Certified',
+    bullets: [
+      'Gained practical skills in web traffic analysis, event tracking, user acquisition reporting, and conversion measurement.',
+      // EDIT: Add your Google Skillshop credential link or completion date if available
+      'Certificate verification available upon request.',
+    ],
+  },
+  {
+    id: 'cert-hf-agents',
+    type: 'Certification',
+    certLogo: 'huggingface',
+    role: 'AI Agents Course',
+    organization: 'Hugging Face',
+    location: 'Online',
+    dates: 'Certified',
+    bullets: [
+      'Hands-on foundations in building autonomous AI agents, tool calling, reasoning loops, and multi-step workflows.',
+      // EDIT: Add your Hugging Face certificate link or completion date if available
       'Certificate verification available upon request.',
     ],
   },
